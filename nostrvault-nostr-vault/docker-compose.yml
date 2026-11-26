@@ -1,0 +1,26 @@
+version: "3.7"
+
+services:
+  vault:
+    image: ghcr.io/btcforplebs/nostr-vault-linux:3.3.0@sha256:88abfa008d58425c2ef7c01d0af208669f133d915ba55daac8317550ce8efd97
+    restart: unless-stopped
+    stop_grace_period: 1m
+    mem_limit: 1.5g
+    cpu_shares: 256
+    # Host network: the mesh offers own devices the box's real LAN address. havend listens on NV_PORT;
+    # the engine and the mesh door (NV_PORT+1) on loopback only.
+    network_mode: host
+    cap_drop: [ALL]
+    cap_add: [CHOWN, DAC_OVERRIDE, FOWNER, SETUID, SETGID, SETPCAP]
+    security_opt: ["no-new-privileges:true"]
+    environment:
+      NV_DATA_DIR: /data
+      NV_PORT: 8380
+      NV_MESH_DOOR_PORT: 8381
+      HAVEN_MESH_PLAIN_PORT: 8381
+      # No owner here: on first open the box asks for your npub and this setup code (the app password).
+      NV_SETUP_CODE: ${APP_PASSWORD}
+      NV_UPDATE_VIA: umbrel
+      NV_MOVE_ROOT: ""
+    volumes:
+      - ${APP_DATA_DIR}/data:/data

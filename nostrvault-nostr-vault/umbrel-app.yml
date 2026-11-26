@@ -1,0 +1,29 @@
+manifestVersion: 1
+id: nostrvault-nostr-vault
+name: Nostr Vault
+tagline: Your own Nostr relay, media server and vault at home
+icon: https://nostrvault.app/assets/haven_icon.png
+category: social
+version: "3.3.0"
+port: 8380
+description: >-
+  Nostr Vault keeps a copy of your notes, lists and media on this box and serves them to your own devices.
+
+
+  First run: open the app, paste your npub (never your nsec) and the app password shown on this page.
+developer: Nostr Vault
+website: https://nostrvault.app
+submitter: Nostr Vault
+submission: https://github.com/btcforplebs/nostr-vault
+repo: https://github.com/btcforplebs/nostr-vault
+support: https://github.com/btcforplebs/nostr-vault/issues
+gallery: []
+releaseNotes: >-
+  Nostr Vault 3.3.0: pair a phone from the box page with a scan and check words, Desktop Vaults,
+  and trust rank worked out on the box for your phones.
+dependencies: []
+path: ""
+defaultUsername: ""
+deterministicPassword: true
+backupIgnore:
+  - data/mesh/key
