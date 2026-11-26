@@ -30,8 +30,8 @@ The full guide is at [nostrvault.app](https://nostrvault.app/start/umbrel.html).
 
 ## Backups
 
-umbrelOS backups leave out the box's mesh key (`data/mesh/key`). After a restore the box makes a new key, so
-approve the box again on your phone.
+umbrelOS backups leave out the box's mesh key (`data/mesh/key`, with the old `npub` and `status.json` beside it).
+After a restore the box makes a new key and npub, so pair the box with your phone again.
 
 ## What is in here
 

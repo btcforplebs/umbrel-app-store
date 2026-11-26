@@ -27,3 +27,5 @@ defaultUsername: ""
 deterministicPassword: true
 backupIgnore:
   - data/mesh/key
+  - data/mesh/npub
+  - data/mesh/status.json
