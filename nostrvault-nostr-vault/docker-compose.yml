@@ -2,13 +2,14 @@ version: "3.7"
 
 services:
   vault:
-    image: ghcr.io/btcforplebs/nostr-vault-linux:3.3.0@sha256:88abfa008d58425c2ef7c01d0af208669f133d915ba55daac8317550ce8efd97
+    image: ghcr.io/btcforplebs/nostr-vault-linux:3.3.1-linux@sha256:5f2676d9eb65237ff9112b018f802fc949b9a3614dfdc4f40b15b08844aa20f3
     restart: unless-stopped
     stop_grace_period: 1m
     mem_limit: 1.5g
     cpu_shares: 256
     # Host network: the mesh offers own devices the box's real LAN address. havend listens on NV_PORT;
-    # the engine and the mesh door (NV_PORT+1) on loopback only.
+    # the engine and the mesh door (NV_PORT+1) on loopback only. The mesh's UDP is on 47821 (the image's
+    # NV_MESH_UDP_PORT default, the same as Start9); if another app holds it, nv-mesh uses a random port.
     network_mode: host
     cap_drop: [ALL]
     cap_add: [CHOWN, DAC_OVERRIDE, FOWNER, SETUID, SETGID, SETPCAP]
