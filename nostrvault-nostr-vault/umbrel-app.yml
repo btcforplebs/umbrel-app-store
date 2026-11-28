@@ -4,7 +4,7 @@ name: Nostr Vault
 tagline: Your own Nostr relay, media server and vault at home
 icon: https://nostrvault.app/assets/haven_icon.png
 category: social
-version: "3.3.0"
+version: "3.3.1"
 port: 8380
 description: >-
   Nostr Vault keeps a copy of your notes, lists and media on this box and serves them to your own devices.
@@ -19,8 +19,9 @@ repo: https://github.com/btcforplebs/nostr-vault
 support: https://github.com/btcforplebs/nostr-vault/issues
 gallery: []
 releaseNotes: >-
-  Nostr Vault 3.3.0: pair a phone from the box page with a scan and check words, Desktop Vaults,
-  and trust rank worked out on the box for your phones.
+  Nostr Vault 3.3.1: the mesh listens on one fixed UDP port, 47821, so a firewall in front of the box only has to
+  open that one port. The box also reports mesh sessions that run through a public seed, so phones on the next app update
+  say "On the mesh through a public seed" instead of Offline. Also the vault engine and web app changes since 3.3.0.
 dependencies: []
 path: ""
 defaultUsername: ""
